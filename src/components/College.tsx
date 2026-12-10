@@ -63,7 +63,7 @@ const College = () => {
 
 						<div className="rounded-lg border border-border/70 bg-secondary/30 p-4">
 							<p className="font-body text-xs uppercase tracking-wider text-muted-foreground mb-1">
-								Previsao de conclusao
+								 Conclusão
 							</p>
 							<p className="font-body text-sm md:text-base font-medium text-foreground flex items-center gap-1.5">
 								<Calendar className="w-4 h-4 text-primary" />

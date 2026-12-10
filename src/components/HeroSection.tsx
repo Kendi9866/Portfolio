@@ -22,8 +22,7 @@ const HeroSection = () => {
               Gabriel Kendi Zanon Takeda<span className="text-primary">.</span>
             </h1>
             <p className="font-body text-lg text-muted-foreground max-w-md leading-relaxed mb-8">
-              Estudante de Desenvolvimento de Software Multiplataforma apaixonado por tecnologia e desenvolvimento. 
-              Aqui você encontra meus projetos acadêmicos e profissionais.
+              Engenheiro de Software Fullstack com foco em Java e Spring Boot. Construo APIs e microsserviços para o setor financeiro, com deploy na AWS e mensageria com RabbitMQ.
             </p>
             <div className="flex gap-4">
               <a

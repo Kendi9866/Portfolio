@@ -8,25 +8,31 @@ type StackCategory = {
 };
 
 const stackCategories: StackCategory[] = [
+		{
+		title: "Back-end",
+		icon: ServerCog,
+		items: ["Java", "Spring Boot", "Python", "Node.js"],
+	},
+		{
+		title: "Nuvem e DevOps",
+		icon: Layers,
+		items: ["AWS", "Docker", "Jenkins"],
+	},
 	{
 		title: "Front-end",
 		icon: Monitor,
-		items: ["React", "TypeScript", "JavaScript", "HTML", "CSS", "TailwindCSS"],
+		items: ["React", "Angular", "TypeScript", "JavaScript", "HTML", "CSS", "TailwindCSS"],
 	},
-	{
-		title: "Back-end",
-		icon: ServerCog,
-		items: ["Node.js", "Express", "Java", "Spring Boot", "Python"],
-	},
+
 	{
 		title: "Banco de Dados",
 		icon: Database,
-		items: ["MongoDB", "PostgreSQL", "Oracle Database"],
+		items: ["MongoDB", "PostgreSQL", "Oracle"],
 	},
 	{
 		title: "Outras Ferramentas",
 		icon: Wrench,
-		items: ["Git", "GitHub", "Jenkins", "Docker", "Postman"],
+		items: ["Git", "GitHub", "Jenkins", "Docker", "Postman", "Jira", "SonarCloud", "RabbitMQ", "Swagger",],
 	},
 ];
 

@@ -3,12 +3,20 @@ import { Briefcase, Calendar, MapPin } from "lucide-react";
 
 const experiences = [
   {
-    company: "Omni&CO",
-    role: "Analista de Sistemas - Estagiário",
-    period: "Ago 2024 – Presente",
+    company: "Omni&Co",
+    role: "Analista de Sistemas Júnior",
+    period: "Jul 2026 – Presente",
     location: "São Paulo, SP",
     description:
-      "Atuo como Analista de Sistemas Tributários, sendo responsável por atender demandas regulatórias internas e externas, incluindo requisitos do Banco Central (Bacen). Minha função envolve o desenvolvimento e suporte de soluções tecnológicas para garantir a conformidade tributária da empresa, além de colaborar na entrega de projetos estratégicos que asseguram o cumprimento das obrigações legais e regulatórias.",
+      "Padronizei Parent POMs e starters em mais de 20 microsserviços Spring Boot, implementei uma nova camada de autenticação e configurei filas RabbitMQ com DLQs. Atuo na qualidade do código com testes automatizados (JUnit/Mockito) e a correção de mais de 100 issues do SonarCloud, além da manutenção de mais de 10 módulos legados em Oracle/PL-SQL. Desenvolvo agentes de IA autônomos que trabalham em conjunto (loop engineering): um agente implementa tarefas em Java/Spring e outro valida boas práticas e builds.",
+  },
+  {
+    company: "Omni&Co",
+    role: "Analista de Sistemas - Estagiário",
+    period: "Ago 2024 – Jul 2026",
+    location: "São Paulo, SP",
+    description:
+      "Atuei em sistemas tributários, atendendo demandas regulatórias internas e externas, incluindo requisitos do Banco Central (Bacen). Automatizei a geração de arquivos JSON para a Receita Federal (DCTFWeb/MIT-REINF), economizando cerca de 10 horas de trabalho manual por mês. Também implementei adequações da Reforma Tributária em Oracle/PL-SQL e desenvolvi um microsserviço em Spring Boot + Angular para gerar relatórios do IFRS9, com cerca de 10 relatórios por semana. Usei IA no desenvolvimento das aplicações e na criação de agentes.",
   },
 ];
 

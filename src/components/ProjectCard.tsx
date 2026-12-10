@@ -9,9 +9,10 @@ interface ProjectCardProps {
   tags: string[];
   links: string[];
   index: number;
+  compact?: boolean;
 }
 
-const ProjectCard = ({ title, role, description, imageUrl, tags, links, index }: ProjectCardProps) => {
+const ProjectCard = ({ title, role, description, imageUrl, tags, links, index, compact = false }: ProjectCardProps) => {
   const codeLink = links?.[0];
   const demoLink = links?.[1];
 
@@ -21,12 +22,11 @@ const ProjectCard = ({ title, role, description, imageUrl, tags, links, index }:
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      // h-full garante que o card ocupe toda a altura do container flex do carrossel
-      className="group relative rounded-xl bg-card border border-border p-6 hover:shadow-lg hover:border-primary/30 transition-all duration-300 flex flex-col h-full" 
+      className={`group/card relative rounded-xl bg-card border border-border ${compact ? "p-5" : "p-6"} hover:shadow-lg hover:border-primary/30 transition-all duration-300 flex flex-col`}
     >
-      <div className="absolute top-0 left-6 right-6 h-0.5 bg-primary/40 group-hover:bg-primary transition-colors rounded-b" />
+      <div className="absolute top-0 left-6 right-6 h-0.5 bg-primary/40 group-hover/card:bg-primary transition-colors rounded-b" />
 
-      <h3 className="font-display text-xl font-semibold text-foreground mb-3 group-hover:text-primary transition-colors">
+      <h3 className="font-display text-xl font-semibold text-foreground mb-3 group-hover/card:text-primary transition-colors">
         {title}
       </h3>
 
@@ -35,7 +35,7 @@ const ProjectCard = ({ title, role, description, imageUrl, tags, links, index }:
           <img 
             src={imageUrl} 
             alt={`Thumbnail do projeto ${title}`}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="w-full h-full object-cover transition-transform duration-500 group-hover/card:scale-105"
           />
         ) : (
           <span className="text-xs text-muted-foreground italic">Imagem em breve</span>
@@ -48,16 +48,16 @@ const ProjectCard = ({ title, role, description, imageUrl, tags, links, index }:
         </span>
       </div>
 
-      <p className="font-body text-sm text-muted-foreground leading-relaxed mb-6">
+      <p className={`font-body text-sm text-muted-foreground leading-relaxed ${compact ? "line-clamp-2 mb-4" : "mb-6"}`}>
         {description}
       </p>
 
       <div className="mt-auto">
-        <div className="flex flex-wrap gap-2 mb-4">
+        <div className={`flex flex-wrap ${compact ? "gap-1.5 mb-3" : "gap-2 mb-4"}`}>
           {tags.map((tag) => (
             <span
               key={tag}
-              className="px-3 py-1 rounded-full bg-secondary text-secondary-foreground text-xs font-medium font-body"
+              className={`rounded-full bg-secondary text-secondary-foreground text-xs font-medium font-body ${compact ? "px-2 py-0.5" : "px-3 py-1"}`}
             >
               {tag}
             </span>
