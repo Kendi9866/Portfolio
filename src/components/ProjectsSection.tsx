@@ -7,8 +7,9 @@ import krustyImg from "../assets/krusty-burguer/index.png"
 import goPlannerImg from "../assets/go-planner-web/index.png"
 import leilaoImg from "../assets/leilao-facil/buscador.png"
 import goPlannerMobileImg from "../assets/go-planner-mobile/home.png"
+import projetoReserva from "../assets/projeto-reserva/arquitetura_api_reservas_ingressos.png"
 
-const ProjectCarousel = ({ projects }) => {
+const ProjectCarousel = ({ projects, compact = false }) => {
   const scrollRef = useRef(null);
 
   const scroll = (direction) => {
@@ -36,8 +37,8 @@ const ProjectCarousel = ({ projects }) => {
         className="flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory py-4 px-2"
       >
         {projects.map((project, i) => (
-          <div key={project.title} className="flex min-w-[300px] md:min-w-[350px] lg:min-w-[400px] snap-start">
-            <ProjectCard {...project} index={i} />
+          <div key={project.title} className="flex w-[300px] md:w-[350px] lg:w-[400px] shrink-0 snap-start">
+            <ProjectCard {...project} index={i} compact={compact} />
           </div>
         ))}
       </div>
@@ -52,6 +53,27 @@ const ProjectCarousel = ({ projects }) => {
     </div>
   );
 };
+
+const personalProjects = [
+  {
+    title: "API de Reservas de Ingressos",
+    role: "Backend Developer",
+    description:
+      "API para reserva de ingressos sob alta concorrência, usando decremento atômico no Redis para evitar overbooking e RabbitMQ para processar as reservas de forma assíncrona.",
+    tags: ["Java 17", "Spring Boot 3", "Redis", "RabbitMQ", "PostgreSQL", "Docker"],
+    imageUrl: projetoReserva,
+    links: ["https://github.com/Kendi9866/projeto-reserva"],
+  },
+  {
+    title: "API de Clima na AWS",
+    role: "Backend Developer",
+    description:
+      "API REST que consulta o clima atual pela OpenWeather a partir de latitude e longitude, com deploy em uma instância EC2 rodando como serviço systemd.",
+    tags: ["Java 21", "Spring Boot", "RestClient", "AWS EC2"],
+    imageUrl: null,
+    links: ["https://github.com/Kendi9866/teste-RestClient"],
+  },
+];
 
 const collegeProjects = [
   {
@@ -96,29 +118,37 @@ const collegeProjects = [
   },
 ];
 
-const ProjectsSection = () => {
-  return (
-    <>
-      <section id="faculdade" className="py-24 overflow-hidden"> 
-        <div className="container mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="flex items-center gap-3 mb-12"
-          >
-            <GraduationCap className="w-7 h-7 text-primary" />
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">
-              Meus Projetos
-            </h2>
-          </motion.div>
+const SectionTitle = ({ icon: Icon, children }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.6 }}
+    className="flex items-center gap-3 mb-12"
+  >
+    <Icon className="w-7 h-7 text-primary" />
+    <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">
+      {children}
+    </h2>
+  </motion.div>
+);
 
-          <ProjectCarousel projects={collegeProjects} />
-        </div>
-      </section>
-    </>
-  );
-};
+const ProjectsSection = () => (
+  <>
+    <section id="projetos" className="py-24">
+      <div className="container px-6">
+        <SectionTitle icon={GraduationCap}>Projetos Pessoais</SectionTitle>
+        <ProjectCarousel projects={personalProjects} compact />
+      </div>
+    </section>
+
+    <section id="faculdade" className="py-24">
+      <div className="container px-6">
+        <SectionTitle icon={GraduationCap}>Projetos da Faculdade</SectionTitle>
+        <ProjectCarousel projects={collegeProjects} />
+      </div>
+    </section>
+  </>
+);
 
 export default ProjectsSection;
