@@ -1,28 +1,87 @@
 import { motion } from "framer-motion";
 import { Briefcase, Calendar, MapPin } from "lucide-react";
 
-const experiences = [
+type Experience = {
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  summary: string;
+  metrics: { value: string; label: string }[];
+  highlights: { title: string; text: string }[];
+  tags: string[];
+};
+
+const experiences: Experience[] = [
   {
     company: "Omni&Co",
     role: "Analista de Sistemas Júnior",
     period: "Jul 2026 – Presente",
     location: "São Paulo, SP",
-    description:
-      "Padronizei Parent POMs e starters em mais de 20 microsserviços Spring Boot, implementei uma nova camada de autenticação e configurei filas RabbitMQ com DLQs. Atuo na qualidade do código com testes automatizados (JUnit/Mockito) e a correção de mais de 100 issues do SonarCloud, além da manutenção de mais de 10 módulos legados em Oracle/PL-SQL. Desenvolvo agentes de IA autônomos que trabalham em conjunto (loop engineering): um agente implementa tarefas em Java/Spring e outro valida boas práticas e builds.",
+    summary:
+      "Desenvolvo e mantenho microsserviços em Java e Spring Boot para um banco de médio porte focado em crédito, além de sistemas legados em Oracle.",
+    metrics: [
+      { value: "80%", label: "dos 20+ serviços Spring padronizados" },
+      { value: "+100", label: "issues do SonarCloud corrigidas" },
+      { value: "100%", label: "de cobertura nos testes das minhas aplicações" },
+    ],
+    highlights: [
+      {
+        title: "Arquitetura",
+        text: "Atualizei Parent POMs e starters dos serviços Spring para seguir as diretrizes da arquitetura corporativa.",
+      },
+      {
+        title: "Segurança",
+        text: "Implementei autenticação e autorização com OAuth 2.0 nas aplicações Spring.",
+      },
+      {
+        title: "Mensageria",
+        text: "Configurei filas RabbitMQ com DLQs, para que mensagens com falha não se percam.",
+      },
+      {
+        title: "Agentes de IA",
+        text: "Criei agentes autônomos que trabalham em conjunto: um implementa tarefas em Java/Spring e outro valida boas práticas e builds.",
+      },
+      {
+        title: "Legado",
+        text: "Mantenho mais de 10 módulos em Oracle PL/SQL e Oracle Forms.",
+      },
+    ],
+    tags: ["Java", "Spring Boot", "Angular", "OAuth 2.0", "RabbitMQ", "AWS", "Oracle PL/SQL", "JUnit", "Mockito"],
   },
   {
     company: "Omni&Co",
-    role: "Analista de Sistemas - Estagiário",
+    role: "Estagiário de Desenvolvimento de Software",
     period: "Ago 2024 – Jul 2026",
     location: "São Paulo, SP",
-    description:
-      "Atuei em sistemas tributários, atendendo demandas regulatórias internas e externas, incluindo requisitos do Banco Central (Bacen). Automatizei a geração de arquivos JSON para a Receita Federal (DCTFWeb/MIT-REINF), economizando cerca de 10 horas de trabalho manual por mês. Também implementei adequações da Reforma Tributária em Oracle/PL-SQL e desenvolvi um microsserviço em Spring Boot + Angular para gerar relatórios do IFRS9, com cerca de 10 relatórios por semana. Usei IA no desenvolvimento das aplicações e na criação de agentes.",
+    summary:
+      "Desenvolvi sistemas tributários para atender à Receita Federal e ao Banco Central. Fui efetivado ao fim do estágio.",
+    metrics: [
+      { value: "~10 h", label: "de trabalho manual a menos por mês" },
+      { value: "+10", label: "serviços e endpoints REST criados" },
+      { value: "~10", label: "relatórios IFRS 9 por semana" },
+    ],
+    highlights: [
+      {
+        title: "Automação fiscal",
+        text: "Automatizei a geração dos arquivos da DCTFWeb (MIT/REINF) para a Receita Federal.",
+      },
+      {
+        title: "Relatórios IFRS 9",
+        text: "Construí o sistema de ponta a ponta, em Spring Boot e Angular.",
+      },
+      {
+        title: "Reforma Tributária",
+        text: "Levantei regras e adaptei tabelas e mapeamentos em Oracle PL/SQL.",
+      },
+    ],
+    tags: ["Java", "Spring Boot", "Angular", "APIs REST", "Oracle PL/SQL"],
   },
 ];
 
 const CareerSection = () => {
   return (
-    <section id="carreira" className="py-24">
+    <section id="carreira" className="py-16">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -38,7 +97,7 @@ const CareerSection = () => {
         </motion.div>
 
         <div className="relative">
-          <div className="absolute left-4 md:left-8 top-0 bottom-0 w-px bg-border" />
+          <div className="absolute left-1.5 md:left-8 top-0 bottom-0 w-px bg-border" />
 
           <div className="space-y-10">
             {experiences.map((exp, i) => (
@@ -48,11 +107,11 @@ const CareerSection = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="relative pl-12 md:pl-20"
+                className="relative pl-8 md:pl-20"
               >
-                <div className="absolute left-2.5 md:left-6.5 top-1.5 w-3 h-3 rounded-full bg-primary ring-4 ring-background" />
+                <div className="absolute left-0 md:left-[26px] top-1.5 w-3 h-3 rounded-full bg-primary ring-4 ring-background" />
 
-                <div className="rounded-xl bg-card border border-border p-6 hover:shadow-lg hover:border-primary/30 transition-all duration-300">
+                <div className="rounded-xl bg-card border border-border p-4 md:p-6 hover:shadow-lg hover:border-primary/30 transition-all duration-300">
                   <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-1 mb-2">
                     <h3 className="font-display text-xl font-semibold text-foreground">
                       {exp.role}
@@ -73,9 +132,48 @@ const CareerSection = () => {
                     </span>
                   </div>
 
-                  <p className="font-body text-sm text-muted-foreground leading-relaxed">
-                    {exp.description}
+                  <p className="font-body text-sm md:text-base text-foreground/80 leading-relaxed">
+                    {exp.summary}
                   </p>
+
+                  <dl className="grid grid-cols-3 gap-3 md:gap-4 my-4 md:my-6 py-4 md:py-5 border-y border-border">
+                    {exp.metrics.map((metric) => (
+                      <div key={metric.label} className="flex flex-col-reverse justify-end gap-1">
+                        <dt className="font-body text-[11px] md:text-xs text-muted-foreground leading-snug">
+                          {metric.label}
+                        </dt>
+                        <dd className="font-display text-xl md:text-3xl font-bold text-primary">
+                          {metric.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <ul className="space-y-2 md:space-y-3">
+                    {exp.highlights.map((item) => (
+                      <li
+                        key={item.title}
+                        className="md:grid md:gap-x-4 md:grid-cols-[10rem_1fr] font-body text-sm leading-relaxed"
+                      >
+                        <span className="font-semibold text-foreground">
+                          {item.title}
+                          <span className="md:hidden">: </span>
+                        </span>
+                        <span className="text-muted-foreground">{item.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-wrap gap-1.5 md:gap-2 mt-4 md:mt-6">
+                    {exp.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-0.5 md:px-3 md:py-1 rounded-full bg-secondary text-secondary-foreground text-xs font-medium font-body"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </motion.div>
             ))}

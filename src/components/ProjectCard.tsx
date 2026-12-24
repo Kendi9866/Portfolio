@@ -48,7 +48,7 @@ const ProjectCard = ({ title, role, description, imageUrl, tags, links, index, c
         </span>
       </div>
 
-      <p className={`font-body text-sm text-muted-foreground leading-relaxed ${compact ? "line-clamp-2 mb-4" : "mb-6"}`}>
+      <p className={`font-body text-sm text-muted-foreground leading-relaxed ${compact ? "mb-4" : "mb-6"}`}>
         {description}
       </p>
 

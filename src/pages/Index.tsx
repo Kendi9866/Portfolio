@@ -1,11 +1,10 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import ProjectsSection from "@/components/ProjectsSection";
+import { CollegeProjects, PersonalProjects } from "@/components/ProjectsSection";
 import ContactSection from "@/components/ContactSection";
 import CareerSection from "@/components/CareerSection";
 import Stacks from "@/components/Stacks";
-import Languages from "@/components/Languages";
-import College from "@/components/College";
+import EducationSection from "@/components/EducationSection";
 
 const Index = () => {
   return (
@@ -13,10 +12,10 @@ const Index = () => {
       <Navbar />
       <HeroSection />
       <CareerSection />
-      <ProjectsSection />
+      <PersonalProjects />
       <Stacks />
-      <College />
-      <Languages />
+      <CollegeProjects />
+      <EducationSection />
       <ContactSection />
     </div>
   );

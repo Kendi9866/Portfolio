@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { motion } from "framer-motion";
 import ProjectCard from "./ProjectCard";
-import { GraduationCap, ChevronLeft, ChevronRight } from "lucide-react";
+import { Code2, GraduationCap, ChevronLeft, ChevronRight } from "lucide-react";
 import libras from "../assets/libras/libras.png"
 import krustyImg from "../assets/krusty-burguer/index.png"
 import goPlannerImg from "../assets/go-planner-web/index.png"
@@ -34,7 +34,7 @@ const ProjectCarousel = ({ projects, compact = false }) => {
       </button>
       <div
         ref={scrollRef}
-        className="flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory py-4 px-2"
+        className="flex gap-6 overflow-x-auto overflow-y-hidden no-scrollbar snap-x snap-mandatory py-4 px-2"
       >
         {projects.map((project, i) => (
           <div key={project.title} className="flex w-[300px] md:w-[350px] lg:w-[400px] shrink-0 snap-start">
@@ -133,22 +133,20 @@ const SectionTitle = ({ icon: Icon, children }) => (
   </motion.div>
 );
 
-const ProjectsSection = () => (
-  <>
-    <section id="projetos" className="py-24">
-      <div className="container px-6">
-        <SectionTitle icon={GraduationCap}>Projetos Pessoais</SectionTitle>
-        <ProjectCarousel projects={personalProjects} compact />
-      </div>
-    </section>
-
-    <section id="faculdade" className="py-24">
-      <div className="container px-6">
-        <SectionTitle icon={GraduationCap}>Projetos da Faculdade</SectionTitle>
-        <ProjectCarousel projects={collegeProjects} />
-      </div>
-    </section>
-  </>
+export const PersonalProjects = () => (
+  <section id="projetos" className="py-16">
+    <div className="container px-6">
+      <SectionTitle icon={Code2}>Projetos Pessoais</SectionTitle>
+      <ProjectCarousel projects={personalProjects} compact />
+    </div>
+  </section>
 );
 
-export default ProjectsSection;
+export const CollegeProjects = () => (
+  <section id="projetos-faculdade" className="py-16">
+    <div className="container px-6">
+      <SectionTitle icon={GraduationCap}>Projetos da Faculdade</SectionTitle>
+      <ProjectCarousel projects={collegeProjects} />
+    </div>
+  </section>
+);

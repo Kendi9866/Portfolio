@@ -32,13 +32,13 @@ const stackCategories: StackCategory[] = [
 	{
 		title: "Outras Ferramentas",
 		icon: Wrench,
-		items: ["Git", "GitHub", "Jenkins", "Docker", "Postman", "Jira", "SonarCloud", "RabbitMQ", "Swagger",],
+		items: ["Git", "GitHub", "Postman", "Jira", "SonarCloud", "RabbitMQ", "Swagger",],
 	},
 ];
 
 const Stacks = () => {
 	return (
-		<section id="stacks" className="py-24">
+		<section id="stacks" className="py-16">
 			<div className="container mx-auto px-6">
 				<motion.div
 					initial={{ opacity: 0, y: 20 }}
@@ -64,7 +64,7 @@ const Stacks = () => {
 								whileInView={{ opacity: 1, y: 0 }}
 								viewport={{ once: true, margin: "-50px" }}
 								transition={{ duration: 0.5, delay: index * 0.1 }}
-								className="rounded-xl bg-card border border-border p-6 hover:shadow-lg hover:border-primary/30 transition-all duration-300"
+								className="rounded-xl bg-card border border-border p-6 hover:shadow-lg hover:border-primary/30 transition-all duration-300 md:last:odd:col-span-2"
 							>
 								<div className="flex items-center gap-2 mb-4">
 									<Icon className="w-5 h-5 text-primary" />

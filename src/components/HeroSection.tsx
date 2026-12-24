@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
-import { Camera } from "lucide-react";
-import profilePic from "../assets/foto/foto.jpeg";
+import profilePic from "../assets/foto/foto.jpg";
 
 const HeroSection = () => {
   return (
@@ -26,7 +25,7 @@ const HeroSection = () => {
             </p>
             <div className="flex gap-4">
               <a
-                href="#faculdade"
+                href="#projetos"
                 className="inline-flex items-center px-6 py-3 rounded-lg bg-primary text-primary-foreground font-body font-medium text-sm hover:bg-primary/90 transition-colors"
               >
                 Ver Projetos

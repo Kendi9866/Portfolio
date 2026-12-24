@@ -3,14 +3,14 @@ import { Mail, Linkedin, Github, MapPin } from "lucide-react";
 
 const contactItems = [
   { icon: Mail, label: "kendigabriel29@gmail.com", href: "mailto:kendigabriel29@gmail.com" },
-  { icon: Linkedin, label: "www.linkedin.com/in/gabrielkendi", href: "www.linkedin.com/in/gabrielkendi" },
+  { icon: Linkedin, label: "www.linkedin.com/in/gabrielkendi", href: "https://www.linkedin.com/in/gabrielkendi" },
   { icon: Github, label: "https://github.com/Kendi9866", href: "https://github.com/Kendi9866" },
   { icon: MapPin, label: "São Paulo, São Paulo", href: "#" },
 ];
 
 const ContactSection = () => {
   return (
-    <section id="contato" className="py-24 bg-card">
+    <section id="contato" className="py-16 bg-card">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
