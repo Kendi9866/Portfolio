@@ -59,7 +59,7 @@ const experiences: Experience[] = [
     metrics: [
       { value: "~10 h", label: "de trabalho manual a menos por mês" },
       { value: "+10", label: "serviços e endpoints REST criados" },
-      { value: "~10", label: "relatórios IFRS 9 por semana" },
+      { value: "~10", label: "relatórios IFRS 9 por mês" },
     ],
     highlights: [
       {
@@ -68,7 +68,7 @@ const experiences: Experience[] = [
       },
       {
         title: "Relatórios IFRS 9",
-        text: "Construí o sistema de ponta a ponta, em Spring Boot e Angular.",
+        text: "Construí de ponta a ponta, em Spring Boot e Angular, o sistema que gera relatórios para conferência e auditoria.",
       },
       {
         title: "Reforma Tributária",
